@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Data Mahasiswa</h3>
+<a href="/mahasiswa/add" class="btn btn-primary mb-2">Tambah</a>
+<table class="table table-striped">
+<tr><th>No</th><th>NIM</th><th>Nama</th><th>Jurusan</th><th>Aksi</th></tr>
+{% for m in mahasiswa %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ m.nim }}</td>
+    <td>{{ m.name }}</td>
+    <td>{{ m.jurusan }}</td>
+    <td>
+        <a href="/mahasiswa/edit/{{ loop.index0 }}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/mahasiswa/delete/{{ loop.index0 }}" class="btn btn-sm btn-danger">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

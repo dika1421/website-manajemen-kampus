@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Data Dosen</h3>
+<a href="/dosen/add" class="btn btn-primary mb-2">Tambah</a>
+<table class="table table-striped">
+<tr><th>No</th><th>NIP</th><th>Nama</th><th>Prodi</th><th>Aksi</th></tr>
+{% for d in dosen %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ d.nip }}</td>
+    <td>{{ d.name }}</td>
+    <td>{{ d.prodi }}</td>
+    <td>
+        <a href="/dosen/edit/{{ loop.index0 }}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="/dosen/delete/{{ loop.index0 }}" class="btn btn-sm btn-danger">Hapus</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="text-center mb-4">
+    <h2 class="fw-bold">Dashboard Statistik</h2>
+</div>
+
+<div class="row justify-content-center g-4">
+
+    <!-- Total Mahasiswa Card -->
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center border-primary">
+            <div class="card-body">
+                <i class="bi bi-people-fill text-primary fs-1 mb-2"></i>
+                <h5 class="card-title">Total Data Mahasiswa</h5>
+                <p class="display-4 text-primary">{{ total_mhs }}</p>
+                <a href="/mahasiswa" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-right-circle"></i> Lihat Siswa
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Dosen Card -->
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center border-warning">
+            <div class="card-body">
+                <i class="bi bi-person-badge-fill text-warning fs-1 mb-2"></i>
+                <h5 class="card-title">Total Data Dosen</h5>
+                <p class="display-4 text-warning">{{ total_dosen }}</p>
+                <a href="/dosen" class="btn btn-outline-warning">
+                    <i class="bi bi-arrow-right-circle"></i> Lihat Dosen
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
